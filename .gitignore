@@ -1,0 +1,19 @@
+# Nooit in de (openbare) repo:
+config
+config.*
+!config.example
+*.mp4
+*.mov
+videos/
+logs/
+analyse/
+app/
+.slot*
+*.backup*
+schema.*.tsv
+schema.new
+schema.tmp
+drive-links.*.tsv
+token-uit-klembord.sh
+.DS_Store
+*.jpg

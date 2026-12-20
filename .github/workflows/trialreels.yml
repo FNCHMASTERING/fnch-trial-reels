@@ -1,0 +1,65 @@
+name: Trial reels plaatsen
+
+# GitHub-cron draait in UTC. Elke 15 minuten tussen 09:00 en 19:59 UTC
+# = 10:00–20:59 in de winter en 11:00–21:59 in de zomer (Amsterdam).
+# Het script kijkt zelf in schema.tsv (Amsterdam-tijd) of er iets aan de beurt is,
+# dus zomer-/wintertijd gaat vanzelf goed. GitHub start soms 5–20 min later; het script
+# plaatst tot 10 min vóór en tot 120 min na het geplande tijdstip.
+on:
+  schedule:
+    - cron: "7,22,37,52 9-19 * * *"
+  workflow_dispatch:
+    inputs:
+      modus:
+        description: "draai = echt plaatsen, proef = alleen tonen, controleer = token testen"
+        default: proef
+        type: choice
+        options: [proef, draai, controleer, lijst]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: trialreels          # nooit twee runs tegelijk (geen dubbele posts)
+  cancel-in-progress: false
+
+jobs:
+  plaats:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      TZ: Europe/Amsterdam
+      GEEN_ANALYSE: "1"
+      ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+      IG_USER_ID: ${{ secrets.IG_USER_ID }}
+      API_HOST: graph.facebook.com
+      API_VERSION: v27.0
+      MAX_TE_LAAT_MIN: "120"
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Token aanwezig?
+        id: check
+        run: |
+          if [ -z "$ACCESS_TOKEN" ]; then
+            echo "::warning::Secret IG_ACCESS_TOKEN ontbreekt nog; er wordt niets geplaatst."
+            echo "ok=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "::add-mask::$ACCESS_TOKEN"
+            echo "ok=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Trial reels plaatsen
+        if: steps.check.outputs.ok == 'true'
+        run: ./trialreels.sh "${{ github.event.inputs.modus || 'draai' }}"
+
+      - name: Status (geplaatst.tsv) opslaan in de repo
+        if: always() && steps.check.outputs.ok == 'true'
+        run: |
+          git config user.name  "trialreels-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add geplaatst.tsv
+          if git diff --cached --quiet; then echo "Niets nieuw geplaatst."; exit 0; fi
+          git commit -m "Geplaatst: $(date '+%Y-%m-%d %H:%M')"
+          for i in 1 2 3; do git pull --rebase -q && git push -q && exit 0; sleep 5; done
+          echo "::error::Kon geplaatst.tsv niet opslaan. Controleer de repo!"; exit 1

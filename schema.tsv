@@ -1,0 +1,54 @@
+# datum	tijd	bestand (in videos/)	bijschrift (bijschriften/N.txt)
+# Aangepast 17 nov op basis van je statistieken: geen weekend (za/zo ~3x minder weergaven dan ma-wo),
+# avondslot 19:00 → 18:00 (je 3 best lopende reels gingen tussen 17:52 en 18:47 online).
+# 12:00 blijft als bewuste tijdtest: daar is nog geen data over.
+#PAUZE 2026-11-18	18:00	Reel2-Premaster_C-tekst-hook.mp4	2
+#PAUZE 2026-11-19	12:00	Reel3-BeforeAfter_B-zonder-intro.mp4	3
+#PAUZE 2026-11-19	18:00	Reel4-Loudness_C-tekst-hook.mp4	4
+#PAUZE 2026-11-20	12:00	Reel5-Nasty_B-zonder-intro.mp4	5
+#PAUZE 2026-11-20	18:00	Reel1-EQ_C-tekst-hook.mp4	1
+#PAUZE 2026-11-23	12:00	Reel2-Premaster_B-zonder-intro.mp4	2
+#PAUZE 2026-11-23	18:00	Reel3-BeforeAfter_C-tekst-hook.mp4	3
+#PAUZE 2026-11-24	12:00	Reel4-Loudness_B-zonder-intro.mp4	4
+#PAUZE 2026-11-24	18:00	Reel5-Nasty_C-tekst-hook.mp4	5
+#PAUZE 2026-11-25	12:00	Reel1-EQ_A-origineel.mov	1
+#PAUZE 2026-11-25	18:00	Reel2-Premaster_A-origineel.mov	2
+#PAUZE 2026-11-26	12:00	Reel3-BeforeAfter_A-origineel.mov	3
+#PAUZE 2026-11-26	18:00	Reel4-Loudness_A-origineel.mov	4
+#PAUZE 2026-11-27	12:00	Reel5-Nasty_A-origineel.mov	5
+# Ronde 2 (18 nov): 10 nieuwe versies uit Edits. D = kort + vraag-hook in beeld, E = "Sound ON"-hook.
+# Bijschriften zonder artiest-tags: 6-10 vraag-stijl (bij D), 11-15 zoekwoord-stijl (bij E).
+2026-11-30	12:00	Reel1-EQ_D-kort-vraaghook.mp4	6
+2026-11-30	18:00	Reel3-BeforeAfter_E-sound-on-hook.mp4	13
+2026-12-01	12:00	Reel2-Premaster_D-kort-vraaghook.mp4	7
+2026-12-01	18:00	Reel4-Loudness_E-sound-on-hook.mp4	14
+2026-12-02	12:00	Reel3-BeforeAfter_D-kort-vraaghook.mp4	8
+#PAUZE 2026-12-02	18:00	Reel5-Nasty_E-sound-on-hook.mp4	15	(overgeslagen: Sebastiaan post zelf om 18:00)
+#PAUZE 2026-12-03	12:00	Reel4-Loudness_D-kort-vraaghook.mp4	9	(gepauzeerd op verzoek van Sebastiaan, push eigen video)
+#PAUZE 2026-12-03	18:00	Reel1-EQ_E-sound-on-hook.mp4	11	(gepauzeerd op verzoek van Sebastiaan, push eigen video)
+2026-12-04	12:00	Reel5-Nasty_D-kort-vraaghook.mp4	10
+2026-12-04	18:00	Reel4-Loudness_D-kort-vraaghook.mp4	9
+2026-11-18	19:45	Reel2-Premaster_C-tekst-hook.mp4	2
+2026-11-18	19:55	Reel2-Premaster_C-tekst-hook.mp4	2
+# Ronde 3 (ingepland vr 4-12 avond): alleen 12:00 (middag 2,09 n=9 vs avond 0,28 n=3), geen zoekwoord-bijschriften (11-15: 0,42 n=2).
+2026-12-07	12:00	Reel3-BeforeAfter_B-zonder-intro.mp4	3
+2026-12-08	12:00	Reel5-Nasty_E-sound-on-hook.mp4	10
+2026-12-09	12:00	Reel4-Loudness_B-zonder-intro.mp4	4
+#PAUZE 2026-12-10	12:00	Reel1-EQ_E-sound-on-hook.mp4	6	(gepauzeerd 9 dec op verzoek van Sebastiaan)
+#PAUZE 2026-12-11	12:00	Reel5-Nasty_C-tekst-hook.mp4	5	(gepauzeerd 9 dec op verzoek van Sebastiaan)
+# Ronde 4 (ingepland 16-12): ma-do 12:00 en 18:00 (vanaf 17-12 avond), zonder 24 en 31 dec. Underworld (Tw1nFaze) before/after + resterende nooit-geposte reels. Alle bijschriften met #industrialtechno #hardtechno.
+2026-12-17	12:00	Underworld trial 1 - Tw1nFaze.mp4	16
+2026-12-21	12:00	Underworld trial 2 - Tw1nFaze.mp4	17
+2026-12-22	12:00	Underworld trial 3 - Tw1nFaze.mp4	18
+2026-12-23	12:00	Underworld trial 4 - Tw1nFaze.mp4	19
+2026-12-24	12:00	Underworld trial 5 - Tw1nFaze.mp4	20
+2026-12-28	12:00	Reel1-EQ_E-sound-on-hook.mp4	21
+2026-12-28	18:00	Reel2-Premaster_E-sound-on-hook.mp4	22
+2026-12-29	12:00	Reel3-BeforeAfter_C-tekst-hook.mp4	23
+2026-12-29	18:00	Reel4-Loudness_C-tekst-hook.mp4	24
+2026-12-30	12:00	Reel5-Nasty_C-tekst-hook.mp4	25
+# Ronde 5 PRIORITEIT (ingepland 18-12): 4 FNCH mastering promo-reels, 18:00 op 21-24 dec. Ronde 4 loopt door op 12:00, daarna ook 18:00 (zelfde volgorde). Eindvergelijking promo-reels: zo 27 dec. NIET posten: promo v1 en v2.
+2026-12-21	18:00	FNCH mastering wall of names - Ghost of Sparta - 9x16.mp4	26
+2026-12-22	18:00	FNCH mastering credits zwart-wit - They Will Never Find Her - 9x16.mp4	27
+2026-12-23	18:00	FNCH mastering hype cut - Ghost of Sparta - 9x16.mp4	28
+2026-12-24	18:00	FNCH mastering promo v3 - 9x16.mp4	29
