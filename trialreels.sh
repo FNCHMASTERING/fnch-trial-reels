@@ -84,7 +84,11 @@ controleer() {
   [ "$(printf '%s' "$r" | jget username)" = "fnchmastering" ] || echo "LET OP: dit is niet @fnchmastering!"
   local missend=0
   while IFS=$'\t' read -r d t f c; do
-    [ -f "$DIR/videos/$f" ] || { echo "Ontbreekt: videos/$f"; missend=1; }
+    if [ -d "$DIR/videos" ]; then
+      [ -f "$DIR/videos/$f" ] || { echo "Ontbreekt: videos/$f"; missend=1; }
+    else   # cloud: video's komen van Google Drive
+      [ -n "$(drive_url "$f")" ] || { echo "Geen Drive-link: $f"; missend=1; }
+    fi
     [ -f "$DIR/bijschriften/$c.txt" ] || { echo "Ontbreekt: bijschriften/$c.txt"; missend=1; }
   done < <(schema_regels)
   [ $missend = 0 ] && echo "Alle video's en bijschriften aanwezig."
