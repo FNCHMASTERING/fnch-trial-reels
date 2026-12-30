@@ -92,6 +92,18 @@ controleer() {
     [ -f "$DIR/bijschriften/$c.txt" ] || { echo "Ontbreekt: bijschriften/$c.txt"; missend=1; }
   done < <(schema_regels)
   [ $missend = 0 ] && echo "Alle video's en bijschriften aanwezig."
+  # Komende reels met een directe link: Instagram de video laten verwerken, ZONDER te publiceren
+  local url id st i
+  while IFS=$'\t' read -r d t f c; do
+    [[ "$d" < "$(date +%F)" ]] && continue
+    al_geplaatst "$d" "$t" "$f" && continue
+    url=$(drive_url "$f"); case "$url" in *google.com/*|"") continue;; esac
+    r=$(curl -sS --max-time 120 -X POST "$API/$IG_USER_ID/media" --data-urlencode "media_type=REELS" --data-urlencode "video_url=$url" \
+          --data-urlencode "caption@$DIR/bijschriften/$c.txt" --data-urlencode "trial_params=$TRIAL_PARAMS" --data-urlencode "access_token=$ACCESS_TOKEN")
+    id=$(printf '%s' "$r" | jget id); [ -n "$id" ] || { echo "VIDEOTEST $f: FOUT $r"; continue; }
+    for i in $(seq 1 30); do st=$(api_get "$id?fields=status_code" | jget status_code); [ "$st" = IN_PROGRESS ] || break; sleep 5; done
+    echo "VIDEOTEST $f ($d $t): $st $(api_get "$id?fields=status" | jget status)  (niet gepubliceerd)"
+  done < <(schema_regels)
 }
 
 lijst() {
@@ -110,6 +122,7 @@ drive_url() {
   local link fid
   link=$(awk -F'\t' -v f="$1" '$1==f {print $2; exit}' "$DIR/drive-links.tsv" 2>/dev/null)
   [ -n "$link" ] || return 0
+  case "$link" in *google.com/*) ;; https://*) printf '%s' "$link"; return 0;; esac   # directe videolink (geen Drive)
   fid=$(printf '%s' "$link" | sed -nE 's#.*/d/([A-Za-z0-9_-]+).*#\1#p; s#.*[?&]id=([A-Za-z0-9_-]+).*#\1#p' | head -1)
   [ -n "$fid" ] || return 0
   printf 'https://drive.usercontent.google.com/download?id=%s&export=download&confirm=t' "$fid"
